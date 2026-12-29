@@ -1,0 +1,10 @@
+Package: nova-files
+Version: 0.1.0
+Section: utils
+Priority: optional
+Architecture: amd64
+Depends: libgtk-4-1 (>= 4.12), libglib2.0-0t64 | libglib2.0-0
+Maintainer: NOVA Files Maintainers <maintainers@example.org>
+Description: Fast, low-memory native Linux file manager
+ Built with Rust, GTK4, and GIO/GLib. Designed for Lubuntu 24.04 / LXQt
+ and older X11 computers with constrained RAM.

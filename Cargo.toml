@@ -1,0 +1,26 @@
+[package]
+name = "nova-files"
+version = "0.2.1"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "Fast, low-memory native Linux file manager written in Rust with GTK4 and GIO/GLib"
+rust-version = "1.75"
+
+[dependencies]
+# GTK4 native bindings (v4_12 matches Ubuntu/Lubuntu 24.04 LTS GTK 4.14)
+gtk = { package = "gtk4", version = "0.9", features = ["v4_12"] }
+gio = "0.20"
+glib = "0.20"
+
+# Lightweight config serialization (zero heavy async runtime)
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[dev-dependencies]
+tempfile = "3.10"
+
+[profile.release]
+opt-level = "s"       # Smaller binary & better I-cache fit on Pentium E5400
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
